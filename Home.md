@@ -12,7 +12,7 @@ GET parameters:
 
 Response: 200
 
-> 200 `{"fulfillmentMessages": [{"text": {"text": [LIST OF RESULTS]}}]}` or `{"fulfillmentMessages": [{"text": {"text": [LIST OF SEARCHES]}}]}`
+> 200 `{"fulfillmentMessages": [{"text": {"text": [LIST OF RESULTS]}}]}` or `{"fulfillmentMessages": [{"text": {"text": [LIST OF SEARCH]}}]}` or `{"fulfillmentMessages": [{"text": {"text": ["No search to show"]}}]}` or `{"fulfillmentMessages": [{"text": {"text": ["No results to show"]}}]}` or `{"fulfillmentMessages": [{"text": {"text": ["ERROR: Something was wrong!"]}}]}`
 
 > 400 `{'fulfillmentMessages': [{'text': {'text': ["BAD REQUEST: type parameter not defined.\nTry to use the following sentences:\n- 'Save all results', 'Save the search' or 'Save the first result'\n- 'Delete all results', 'Delete all searches', 'Delete first result', 'Delete result with id 1', 'Delete first search' or 'Delete search with id 1'\n- 'Retrieve all results', 'Retrieve the first result', 'Give me the first local traditional shop result' or'Retrieve the first search'\n"]}}]}`
 
@@ -79,6 +79,6 @@ Response:
 Body request: {'ordinal': float, 'type': string, 'Info': string, 'number': int, 'Class': string, 'DifficultyActivityPath': string, 'ShopEnum': string, 'intentName': string}
 Response:
 
-> 200 
+> 200 `{"fulfillmentMessages": [{"text": {"text": ["The search is successfully deleted!"]}}]}` or `{"fulfillmentMessages": [{"text": {"text": ["The result is successfully deleted!"]}}]}` or `{"fulfillmentMessages": [{"text": {"text": ["Search table is empty"]}}]}` or `{"fulfillmentMessages": [{"text": {"text": ["Result table is empty"]}}]}` or`{"fulfillmentMessages": [{"text": {"text": ["Search not found!"]}}]}` or `{"fulfillmentMessages": [{"text": {"text": ["Result not found!"]}}]}` or `{"fulfillmentMessages": [{"text": {"text": ["ERROR: Something was wrong!"]}}]}`
 
 > 400 `{'fulfillmentMessages': [{'text': {'text': ["BAD REQUEST: type parameter not defined.\nTry to use the following sentences:\n- 'Save all results', 'Save the search' or 'Save the first result'\n- 'Delete all results', 'Delete all searches', 'Delete first result', 'Delete result with id 1', 'Delete first search' or 'Delete search with id 1'\n- 'Retrieve all results', 'Retrieve the first result', 'Give me the first local traditional shop result' or'Retrieve the first search'\n"]}}]}`
