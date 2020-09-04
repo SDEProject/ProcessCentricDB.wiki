@@ -10,7 +10,7 @@ GET parameters:
 * path_difficulty
 * shop_enum
 
-Response: 200
+Response:
 
 > 200 `{"fulfillmentMessages": [{"text": {"text": [LIST OF RESULTS]}}]}` or `{"fulfillmentMessages": [{"text": {"text": [LIST OF SEARCH]}}]}` or `{"fulfillmentMessages": [{"text": {"text": ["No search to show"]}}]}` or `{"fulfillmentMessages": [{"text": {"text": ["No results to show"]}}]}` or `{"fulfillmentMessages": [{"text": {"text": ["ERROR: Something was wrong!"]}}]}`
 
@@ -76,7 +76,8 @@ Response:
 
 **POST** /process_centric_db/delete/
 
-Body request: {'ordinal': float, 'type': string, 'Info': string, 'number': int, 'Class': string, 'DifficultyActivityPath': string, 'ShopEnum': string, 'intentName': string}
+Body request: `{'ordinal': float, 'type': string, 'Info': string, 'number': int, 'Class': string, 'DifficultyActivityPath': string, 'ShopEnum': string, 'intentName': string}`
+
 Response:
 
 > 200 `{"fulfillmentMessages": [{"text": {"text": ["The search is successfully deleted!"]}}]}` or `{"fulfillmentMessages": [{"text": {"text": ["The result is successfully deleted!"]}}]}` or `{"fulfillmentMessages": [{"text": {"text": ["Search table is empty"]}}]}` or `{"fulfillmentMessages": [{"text": {"text": ["Result table is empty"]}}]}` or`{"fulfillmentMessages": [{"text": {"text": ["Search not found!"]}}]}` or `{"fulfillmentMessages": [{"text": {"text": ["Result not found!"]}}]}` or `{"fulfillmentMessages": [{"text": {"text": ["ERROR: Something was wrong!"]}}]}`
