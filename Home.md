@@ -6,7 +6,7 @@ GET parameters:
 
 ```json
 {
-  "type: "result",
+  "type": "result",
   "ordinal": "",
   "number": "",
   "info": "",
@@ -22,7 +22,7 @@ or
 
 ```json
 {
-  "type: "search",
+  "type": "search",
   "ordinal": "",
   "number": "",
   "info": "",
@@ -117,6 +117,46 @@ Body request:
   "request_parameters": {
                           "ordinal": 1.0,
                           "type": "result",
+                          "intentName": "save",
+                          "user_id": "0"
+                        },
+  "query": 0
+}
+```
+
+or
+
+```json
+{
+ "context": {
+              "comune": "",
+              "comune.original": "",
+              "checkin":"",
+              "checkin.original": "",
+              "subject":"",
+              "subject.original": "",
+              "region": "",
+              "region.original": "",
+              "poi_activity_from": "",
+              "poi_activity_from.original": "",
+              "poi_activity_to": "",
+              "poi_activity_to.original": "",
+              "path_number": "",
+              "path_number.original": "",
+              "information": [],
+              "information.original": [],
+              "shop_enum": "",
+              "shop_enum.original": "",
+              "path_difficulty": "",
+              "path_difficulty.original": "",
+              "info_equipment": "",
+              "info_equipment.original": "",
+              "durata": "",
+              "durata.original": ""
+            },
+  "request_parameters": {
+                          "ordinal": 1.0,
+                          "type": "search",
                           "intentName": "save",
                           "user_id": "0"
                         },
