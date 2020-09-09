@@ -3,83 +3,325 @@
 **GET** /process_centric_db/retrieve/
 
 GET parameters:
-* ordinal
-* number
-* info
-* subject
-* path_difficulty
-* shop_enum
 
-Response:
+```json
+{
+  "type: "result",
+  "ordinal": "",
+  "number": "",
+  "info": "",
+  "Class": "",
+  "DifficultyActivityPath": "",
+  "ShopEnum": "",
+  "intentName": "retrieve",
+  "user_id": "0" 
+}
+```
 
-> 200 `{"fulfillmentMessages": [{"text": {"text": [LIST OF RESULTS]}}]}` or `{"fulfillmentMessages": [{"text": {"text": [LIST OF SEARCH]}}]}` or `{"fulfillmentMessages": [{"text": {"text": ["No search to show"]}}]}` or `{"fulfillmentMessages": [{"text": {"text": ["No results to show"]}}]}` or `{"fulfillmentMessages": [{"text": {"text": ["ERROR: Something was wrong!"]}}]}`
+or
 
-> 400 `{'fulfillmentMessages': [{'text': {'text': ["BAD REQUEST: type parameter not defined.\nTry to use the following sentences:\n- 'Save all results', 'Save the search' or 'Save the first result'\n- 'Delete all results', 'Delete all searches', 'Delete first result', 'Delete result with id 1', 'Delete first search' or 'Delete search with id 1'\n- 'Retrieve all results', 'Retrieve the first result', 'Give me the first local traditional shop result' or'Retrieve the first search'\n"]}}]}`
+```json
+{
+  "type: "search",
+  "ordinal": "",
+  "number": "",
+  "info": "",
+  "Class": "",
+  "DifficultyActivityPath": "",
+  "ShopEnum": "",
+  "intentName": "retrieve",
+  "user_id": "0" 
+}
+```
+
+Response: **200**
+
+```json
+{ 
+  "fulfillmentMessages": [{
+    "text": {
+      "text": ["LIST OF RESULTS"]
+     }
+  }] 
+}
+```
+
+or
+
+```json
+{ 
+  "fulfillmentMessages": [{
+    "text": {
+      "text": ["LIST OF SEARCHES"]
+     }
+  }] 
+}
+```
+
+Response: **404**
+
+```json
+{ 
+  "fulfillmentMessages": [{
+    "text": {
+      "text": ["No results to show"]
+     }
+  }] 
+}
+```
+
+or
+
+```json
+{ 
+  "fulfillmentMessages": [{
+    "text": {
+      "text": ["No search to show"]
+     }
+  }] 
+}
+```
 
 **POST** /process_centric_db/save/
 
-Body request: `{
- 'context': {
-              'comune': string,
-              'comune.original': string,
-              'checkin': string,
-              'checkin.original': string,
-              'subject': string,
-              'subject.original': string,
-              'class_to': string,
-              'class_to.original': string,
-              'stop': string,
-              'stop.original': string,
-              'comune_from': string,
-              'comune_from.original': string,
-              'comune_to': string,
-              'comune_to.original': string,
-              'class_from': string,
-              'class_from.original': string,
-              'region': string,
-              'region.original': string,
-              'poi_activity_from': string,
-              'poi_activity_from.original': string,
-              'poi_activity_to': string,
-              'poi_activity_to.original': string,
-              'path_number': string,
-              'path_number.original': string,
-              'information': string,
-              'information.original': string,
-              'shop_enum': string,
-              'shop_enum.original': string,
-              'order': string,
-              'order.original': string,
-              'path_difficulty': string,
-              'path_difficulty.original': string,
-              'info_equipment': string,
-              'info_equipment.original': string,
-              'type_period': string,
-              'type_period.original': string,
-              'ordinal': int,
-              'ordinal.original': int,
-              'type': string,
-              'type.original': string
+Body request: 
+
+```json
+{
+ "context": {
+              "comune": "",
+              "comune.original": "",
+              "checkin":"",
+              "checkin.original": "",
+              "subject":"",
+              "subject.original": "",
+              "region": "",
+              "region.original": "",
+              "poi_activity_from": "",
+              "poi_activity_from.original": "",
+              "poi_activity_to": "",
+              "poi_activity_to.original": "",
+              "path_number": "",
+              "path_number.original": "",
+              "information": [],
+              "information.original": [],
+              "shop_enum": "",
+              "shop_enum.original": "",
+              "path_difficulty": "",
+              "path_difficulty.original": "",
+              "info_equipment": "",
+              "info_equipment.original": "",
+              "durata": "",
+              "durata.original": ""
             },
-  'request_parameters': {
-                          'ordinal': int,
-                          'type': string,
-                          'intentName': string
-                        }
-}`
+  "request_parameters": {
+                          "ordinal": 1.0,
+                          "type": "result",
+                          "intentName": "save",
+                          "user_id": "0"
+                        },
+  "query": 0
+}
+```
 
-Response:
+Response: **201**
 
-> 200  `{"fulfillmentMessages": [{"text": {"text": ["Result is saved successfully!"]}}]}` or `{"fulfillmentMessages": [{"text": {"text": ["The result is already saved!"]}}]}` or `{"fulfillmentMessages": [{"text": {"text": ["No result found to save!"]}}]}` or `{"fulfillmentMessages": [{"text": {"text": ["ERROR: Something was wrong!"]}}]}`
+```json
+{ 
+  "fulfillmentMessages": [{
+    "text": {
+      "text": ["Result is saved successfully!"]
+     }
+  }] 
+}
+```
 
-> 400 `{'fulfillmentMessages': [{'text': {'text': ["BAD REQUEST: type parameter not defined.\nTry to use the following sentences:\n- 'Save all results', 'Save the search' or 'Save the first result'\n- 'Delete all results', 'Delete all searches', 'Delete first result', 'Delete result with id 1', 'Delete first search' or 'Delete search with id 1'\n- 'Retrieve all results', 'Retrieve the first result', 'Give me the first local traditional shop result' or'Retrieve the first search'\n"]}}]}`
+or 
+
+```json
+{ 
+  "fulfillmentMessages": [{
+    "text": {
+      "text": ["Search is saved successfully!"]
+     }
+  }] 
+}
+```
+
+Response: **200**
+
+```json
+{ 
+  "fulfillmentMessages": [{
+    "text": {
+      "text": ["The result is already saved!"]
+     }
+  }] 
+}
+```
+
+or
+
+```json
+{ 
+  "fulfillmentMessages": [{
+    "text": {
+      "text": ["The search is already saved!"]
+     }
+  }] 
+}
+```
+
+Response: **404**
+
+```json
+{ 
+  "fulfillmentMessages": [{
+    "text": {
+      "text": ["No result found to save!"]
+     }
+  }] 
+}
+```
+
+or
+
+```json
+{ 
+  "fulfillmentMessages": [{
+    "text": {
+      "text": ["No search found to save!"]
+     }
+  }] 
+}
+```
+
+Response: **500**
+
+```json
+{ 
+  "fulfillmentMessages": [{
+    "text": {
+      "text": ["ERROR: Something was wrong!"]
+     }
+  }] 
+}
+```
 
 **POST** /process_centric_db/delete/
 
-Body request: `{'ordinal': float, 'type': string, 'Info': string, 'number': int, 'Class': string, 'DifficultyActivityPath': string, 'ShopEnum': string, 'intentName': string}`
+Body request:
 
-Response:
+```json
+{
+  "type": "result", 
+  "Info": "", 
+  "number": 0, 
+  "ordinal": 0, 
+  "Class": "", 
+  "DifficultyActivityPath": "", 
+  "ShopEnum": "", 
+  "intentName": "delete", 
+  "user_id": 0
+}
+```
 
-> 200 `{"fulfillmentMessages": [{"text": {"text": ["The search is successfully deleted!"]}}]}` or `{"fulfillmentMessages": [{"text": {"text": ["The result is successfully deleted!"]}}]}` or `{"fulfillmentMessages": [{"text": {"text": ["Search table is empty"]}}]}` or `{"fulfillmentMessages": [{"text": {"text": ["Result table is empty"]}}]}` or`{"fulfillmentMessages": [{"text": {"text": ["Search not found!"]}}]}` or `{"fulfillmentMessages": [{"text": {"text": ["Result not found!"]}}]}` or `{"fulfillmentMessages": [{"text": {"text": ["ERROR: Something was wrong!"]}}]}`
+or
 
-> 400 `{'fulfillmentMessages': [{'text': {'text': ["BAD REQUEST: type parameter not defined.\nTry to use the following sentences:\n- 'Save all results', 'Save the search' or 'Save the first result'\n- 'Delete all results', 'Delete all searches', 'Delete first result', 'Delete result with id 1', 'Delete first search' or 'Delete search with id 1'\n- 'Retrieve all results', 'Retrieve the first result', 'Give me the first local traditional shop result' or'Retrieve the first search'\n"]}}]}`
+```json
+{
+  "type": "search", 
+  "Info": "", 
+  "number": 0, 
+  "ordinal": 0, 
+  "Class": "", 
+  "DifficultyActivityPath": "", 
+  "ShopEnum": "", 
+  "intentName": "delete", 
+  "user_id": 0
+}
+```
+
+Response: **200**
+
+```json
+{ 
+  "fulfillmentMessages": [{
+    "text": {
+      "text": ["The result is successfully deleted!"]
+     }
+  }] 
+}
+```
+
+or
+
+```json
+{ 
+  "fulfillmentMessages": [{
+    "text": {
+      "text": ["The search is successfully deleted!"]
+     }
+  }] 
+}
+```
+
+Response: **404**
+
+```json
+{ 
+  "fulfillmentMessages": [{
+    "text": {
+      "text": ["No result to delete"]
+     }
+  }] 
+}
+```
+
+or
+
+```json
+{ 
+  "fulfillmentMessages": [{
+    "text": {
+      "text": ["No search to delete"]
+     }
+  }] 
+}
+```
+
+or
+
+```json
+{ 
+  "fulfillmentMessages": [{
+    "text": {
+      "text": ["Result not found!"]
+     }
+  }] 
+}
+```
+
+or
+
+```json
+{ 
+  "fulfillmentMessages": [{
+    "text": {
+      "text": ["Search not found!"]
+     }
+  }] 
+}
+```
+
+Response: **500**
+
+```json
+{ 
+  "fulfillmentMessages": [{
+    "text": {
+      "text": ["ERROR: Something was wrong!"]
+     }
+  }] 
+}
+```
